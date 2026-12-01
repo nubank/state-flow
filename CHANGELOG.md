@@ -1,7 +1,14 @@
 # Changelog
 
-## [5.20.2]
-- Fixing the "Too long name" error when attempting to `compile` most namespaces that use `state-flow.` Details [here](https://github.com/funcool/cats/pull/247)
+## [5.21.0]
+- Same code as `5.20.2-beta.3`, released as stable. The `5.20.2` betas were never released as stable, so this entry lists every change since `5.20.1`.
+- Fix the "Too long name" error when compiling (`compile`/AOT) most namespaces that use `state-flow`: the new `mlet` from `funcool/cats` declares its functions in a single `let` ([cats#247](https://github.com/funcool/cats/pull/247), [#186](https://github.com/nubank/state-flow/pull/186))
+- Support the destructuring forms the new `mlet` missed ([cats#248](https://github.com/funcool/cats/pull/248), [#187](https://github.com/nubank/state-flow/pull/187))
+- Allow `format`, besides `str`, in a flow description ([#189](https://github.com/nubank/state-flow/pull/189))
+- Add `:match/instant` (a `System/nanoTime` reading) to every assertion report, so reports can be ordered and correlated with other trace events ([#192](https://github.com/nubank/state-flow/pull/192))
+- Bump dependencies
+  - funcool/cats from 2.4.2 to 2.4.3-beta.2
+  - org.clj-commons/pretty from 3.3.0 to 3.5.0
 
 ## [5.20.1]
 - Use setMacro to flag macros in the api namespace to avoid AOT compilation errors
