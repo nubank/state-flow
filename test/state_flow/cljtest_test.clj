@@ -70,6 +70,24 @@
                     :map   {:a 1 :b 2}}]
                   (state-flow/run* parameters flow))))))
 
+(defflow flow-with-many-parameter-maps
+  {:init (constantly {:value 1}) :fail-fast? true}
+  {:init (constantly {:value 2})}
+  {:on-error state-flow/ignore-error}
+  [value (state/gets :value)]
+  (mc/match? 2 value))
+
+(defflow flow-without-parameters
+  (mc/match? 1 1))
+
+(deftest defflow-parameters
+  (testing "leading maps are merged, and the last one wins"
+    (let [{:keys [init] :as parameters} (-> #'flow-with-many-parameter-maps meta :state-flow :parameters)]
+      (is (= #{:init :fail-fast? :on-error} (set (keys parameters))))
+      (is (= {:value 2} (init)))))
+  (testing "parameters are an empty map when there are no leading maps"
+    (is (= {} (-> #'flow-without-parameters meta :state-flow :parameters)))))
+
 (deftest test-deprecated-match?
   (testing "with times-to-try > 1 and a value instead of a step"
     (testing "does not throw (to preserve backward compatibility)"

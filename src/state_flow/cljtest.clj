@@ -39,14 +39,18 @@
      :line (-> description-stack last :line)}))
 
 (defmacro defflow
-  {:doc      "Creates a flow and binds it a Var named by name"
+  {:doc      "Creates a flow and binds it a Var named by name.
+
+  All the maps before the first non-map form are parameters for
+  `state-flow.core/run*`. They are merged left to right, so when a key
+  is repeated the last map wins."
    :arglists '([name & flows]
-               [name parameters & flows])}
+               [name parameters & flows]
+               [name parameters more-parameters & flows])}
   [name & forms]
-  (let [[parameters & flows] (if (map? (first forms))
-                               forms
-                               (cons {} forms))
-        flow                 `(core/flow ~(str name) ~@flows)]
+  (let [[parameter-maps flows] (split-with map? forms)
+        parameters             (apply merge {} parameter-maps)
+        flow                   `(core/flow ~(str name) ~@flows)]
     `(t/deftest ~(vary-meta name assoc :state-flow {:flow       flow
                                                     :parameters parameters})
        (let [[ret# state#] (core/run* ~parameters ~flow)

@@ -251,6 +251,16 @@ Or with custom parameters:
     (match? {:b 2} (flow/get-state :map)))
 ```
 
+You can pass more than one map of parameters before the flows. They are
+merged left to right, so the last one wins when a key is repeated:
+
+```clojure
+(defflow my-flow
+  {:init aux.init!}
+  {:fail-fast? true}
+  (match? 1 1))
+```
+
 ### `:times-to-try` and `:sleep-time`
 
 By default, `match?` will evaluate `actual` only once. For tests with
